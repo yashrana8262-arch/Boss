@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOSS FAIZAN • CYBER X TSN</title>
+  <link href='https://fonts.googleapis.com/css2?family=Goldman&family=Orbitron:wght@700&display=swap' rel='stylesheet'>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      font-family: 'Orbitron', sans-serif;
+    }
+    body {
+      background: transparent;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+    /* main card – new premium cyberpunk theme */
+    #main {
+      width: 240px;
+      height: 260px;
+      background: radial-gradient(circle at 30% 30%, #2a0044, #0a0011 80%);
+      border: 2px solid #ff3366;
+      border-radius: 25px;
+      display: none;
+      flex-direction: column;
+      box-shadow: 0 0 50px rgba(255, 51, 102, 0.9), inset 0 0 30px rgba(255, 51, 102, 0.5);
+      overflow: hidden;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10000;
+      cursor: move;
+      backdrop-filter: blur(5px);
+    }
+    .header {
+      background: linear-gradient(135deg, #ff3366, #9900ff);
+      color: #fff;
+      padding: 10px 15px;
+      font-family: 'Goldman';
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #ffaa00;
+      text-shadow: 0 0 15px #ff3366, 0 0 30px #9900ff;
+      letter-spacing: 1px;
+    }
+    .close-btn {
+      color: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: bold;
+      text-shadow: 0 0 20px #ffffff, 0 0 40px #ffaa00;
+      background: rgba(255, 51, 102, 0.3);
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid #ffaa00;
+      transition: all 0.2s;
+    }
+    .close-btn:hover {
+      background: #ff3366;
+      transform: scale(1.1);
+      box-shadow: 0 0 30px #ff3366;
+    }
+    .inner {
+      padding: 15px 12px;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(10, 0, 17, 0.7);
+    }
+    .vip-badge {
+      color: #ffaa00;
+      font-size: 10px;
+      text-shadow: 0 0 20px #ffaa00, 0 0 40px #ff5500;
+      margin-bottom: 5px;
+      letter-spacing: 3px;
+      font-weight: bold;
+      background: linear-gradient(90deg, transparent, rgba(255,170,0,0.2), transparent);
+      padding: 4px;
+      border-radius: 20px;
+    }
+    .glass-box {
+      background: rgba(255, 51, 102, 0.15);
+      border: 1px solid #ff3366;
+      border-radius: 18px;
+      padding: 10px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 25px rgba(255, 51, 102, 0.4);
+      margin: 2px 0;
+    }
+    .res-text {
+      font-family: 'Goldman';
+      font-size: 28px;
+      color: #ffaa00;
+      text-shadow: 0 0 25px #ffaa00, 0 0 50px #ff5500, 0 0 80px #ff3366;
+      letter-spacing: 4px;
+      background: linear-gradient(45deg, #ffaa00, #ff3366);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+    }
+    .data-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 51, 102, 0.5);
+      margin: 2px 0;
+    }
+    .label {
+      color: #ff88cc;
+      font-size: 9px;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px #ff3366;
+      background: rgba(255,51,102,0.1);
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+    .value {
+      color: #ffffff;
+      font-size: 9px;
+      font-family: 'Goldman';
+      text-shadow: 0 0 10px #ffaa00;
+      background: rgba(255,170,0,0.1);
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 15px;
+      border: 2px solid #ff3366;
+      font-family: 'Goldman';
+      cursor: pointer;
+      text-transform: uppercase;
+      font-weight: bold;
+      font-size: 11px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff3366, #9900ff);
+      box-shadow: 0 0 25px rgba(255, 51, 102, 0.7);
+      transition: all 0.3s;
+      letter-spacing: 2px;
+      margin-top: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+    .btn:hover:before {
+      left: 100%;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px #ff3366, 0 0 60px #9900ff;
+      border-color: #ffaa00;
+    }
+    /* reactor animation (scanning) */
+    .reactor-container {
+      width: 60px;
+      height: 60px;
+      margin: 8px auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .core {
+      width: 18px;
+      height: 18px;
+      background: linear-gradient(135deg, #ffaa00, #ff3366);
+      border-radius: 50%;
+      box-shadow: 0 0 40px #ffaa00, 0 0 80px #ff3366;
+      animation: pulse 1s infinite alternate;
+    }
+    .ring-outer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: 2px dashed #ff3366;
+      border-radius: 50%;
+      animation: spin 4s linear infinite;
+      box-shadow: 0 0 30px rgba(255, 51, 102, 0.7);
+    }
+    .ring-inner {
+      position: absolute;
+      width: 80%;
+      height: 80%;
+      border: 2px dotted #ffaa00;
+      border-radius: 50%;
+      animation: spin-reverse 3s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin-reverse { to { transform: rotate(-360deg); } }
+    @keyframes pulse {
+      from { transform: scale(0.8); opacity: 0.9; }
+      to { transform: scale(1.4); opacity: 1; }
+    }
+    @keyframes ripple {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+    /* mini avatar with YOUR CROPPED image */
+    #mini {
+      width: 75px;
+      height: 75px;
+      border: 3px solid #ff3366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      background: linear-gradient(135deg, #2a0044, #0a0011);
+      overflow: hidden;
+      cursor: move;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+      pointer-events: auto;
+      box-shadow: 0 0 40px rgba(255, 51, 102, 0.8), 0 0 60px rgba(153, 0, 255, 0.5);
+    }
+    #mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      border: 2px solid #ffaa00;
+      box-shadow: 0 0 30px rgba(255,170,0,0.5);
+    }
+    .wave {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: 2px solid #ff3366;
+      border-radius: 50%;
+      animation: ripple 2.5s ease-out infinite;
+      z-index: 1;
+      pointer-events: none;
+      box-shadow: 0 0 30px rgba(255, 51, 102, 0.7);
+    }
+    .wave:nth-child(2) { animation-delay: 0.8s; border-color: #ffaa00; }
+    .wave:nth-child(3) { animation-delay: 1.6s; border-color: #9900ff; }
+    
+    /* New premium elements */
+    .glow-text {
+      color: #fff;
+      font-size: 7px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      background: rgba(255,51,102,0.2);
+      padding: 3px;
+      border-radius: 10px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #00ff88;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 15px #00ff88;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- mini trigger with YOUR CROPPED image -->
+  <div id="mini">
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <img src="file:///storage/emulated/0/Download/Telegram/boss.png" alt="BOSS FAIZAN">
+  </div>
+
+  <!-- main panel -->
+  <div id="main">
+    <div class="header">
+      <span>👑 BOSS FAIZAN</span>
+      <span class="close-btn" id="closeBtn">✖</span>
+    </div>
+    <div class="inner" id="content"></div>
+  </div>
+
+  <script>
+    // ---------- unified state ----------
+    var balance = '0.00';
+    var state = 'waiting';        // 'reg' , 'waiting', 'wingo', 'scanning', 'result'
+    var results = {};             // cached results per period
+
+    // ---------- drag functionality (working perfectly) ----------
+    function makeDraggable(element) {
+      let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+      let isDragging = false;
+      
+      element.addEventListener('mousedown', dragMouseDown);
+      element.addEventListener('touchstart', dragTouchStart, { passive: false });
+      
+      function dragMouseDown(e) {
+        // Close button pe drag start na ho
+        if (e.target.classList.contains('close-btn') || e.target.id === 'closeBtn') {
+          return;
+        }
+        
+        e.preventDefault();
+        e.stopPropagation();
+        isDragging = false;
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+        
+        document.addEventListener('mousemove', elementDrag);
+        document.addEventListener('mouseup', closeDragElement);
+      }
+
+      function dragTouchStart(e) {
+        // Close button pe drag start na ho
+        if (e.target.classList.contains('close-btn') || e.target.id === 'closeBtn') {
+          return;
+        }
+        
+        e.preventDefault();
+        e.stopPropagation();
+        isDragging = false;
+        const touch = e.touches[0];
+        pos3 = touch.clientX;
+        pos4 = touch.clientY;
+        
+        document.addEventListener('touchmove', elementTouchDrag, { passive: false });
+        document.addEventListener('touchend', closeDragElement);
+      }
+      
+      function elementDrag(e) {
+        e.preventDefault();
+        isDragging = true;
+        pos1 = pos3 - e.clientX;
+        pos2 = pos4 - e.clientY;
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+        
+        element.style.top = (element.offsetTop - pos2) + "px";
+        element.style.left = (element.offsetLeft - pos1) + "px";
+        element.style.transform = 'none';
+      }
+
+      function elementTouchDrag(e) {
+        e.preventDefault();
+        isDragging = true;
+        const touch = e.touches[0];
+        pos1 = pos3 - touch.clientX;
+        pos2 = pos4 - touch.clientY;
+        pos3 = touch.clientX;
+        pos4 = touch.clientY;
+        
+        element.style.top = (element.offsetTop - pos2) + "px";
+        element.style.left = (element.offsetLeft - pos1) + "px";
+        element.style.transform = 'none';
+      }
+      
+      function closeDragElement() {
+        document.removeEventListener('mousemove', elementDrag);
+        document.removeEventListener('mouseup', closeDragElement);
+        document.removeEventListener('touchmove', elementTouchDrag);
+        document.removeEventListener('touchend', closeDragElement);
+        
+        // if not dragging, trigger click (only for mini)
+        if (!isDragging && element.id === 'mini') {
+          openM();
+        }
+      }
+    }
+
+    // ---------- helper: period generator ----------
+    function getP() {
+      var d = new Date();
+      var totalMin = d.getUTCHours() * 60 + d.getUTCMinutes();
+      var dayStr = d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0');
+      return dayStr + '1000' + (10001 + totalMin);
+    }
+
+    // ---------- TeamBridge stubs ----------
+    if (typeof TeamBridge === 'undefined') {
+      window.TeamBridge = {
+        resizeView: function(w, h) { console.log('resizeView', w, h); },
+        loadUrl: function(url) { console.log('loadUrl', url); alert('Redirect: ' + url); },
+        speak: function(text) { console.log('speak', text); }
+      };
+    }
+
+    // ---------- open/close functions ----------
+    function openM() {
+      console.log('Opening main panel');
+      document.getElementById('main').style.display = 'flex';
+      document.getElementById('mini').style.display = 'none';
+      TeamBridge.resizeView(240, 260);
+      render();
+    }
+
+    function closeM() {
+      console.log('Closing main panel');
+      document.getElementById('main').style.display = 'none';
+      document.getElementById('mini').style.display = 'flex';
+      TeamBridge.resizeView(75, 75);
+    }
+
+    // ---------- route function ----------
+    function route(r, bal) {
+      balance = bal;
+      var bNum = parseFloat(bal.replace(/[^0-9.-]+/g, '')) || 0;
+      if (r === 'wingo') {
+        if (bNum < 500) {
+          state = 'waiting';
+        } else {
+          if (state === 'scanning' || state === 'result') return;
+          state = 'wingo';
+        }
+      } else {
+        state = r;
+      }
+      render();
+    }
+
+    // ---------- render function with PREMIUM UI ----------
+    function render() {
+      var cont = document.getElementById('content');
+      if (!cont) return;
+
+      if (state === 'reg') {
+        cont.innerHTML = '<div style="color:#ff3366; font-weight:bold; font-size:12px; margin-bottom:6px; text-shadow:0 0 20px #ff3366;">🔒 PREMIUM ACCESS</div>' +
+          '<div class="glass-box"><p style="color:#fff; font-size:9px; text-shadow:0 0 10px #ff3366;">⚡ LINK NEW ACCOUNT TO ACTIVATE</p></div>' +
+          '<div class="data-row"><span class="label">STATUS</span><span class="value">LOCKED</span></div>' +
+          '<button class="btn" onclick="TeamBridge.loadUrl(\'https://www.tashanok.live/#/register?invitationCode=310459084116\')">REGISTER NOW</button>';
+      } 
+      else if (state === 'waiting') {
+        cont.innerHTML = '<div style="color:#ffaa00; font-size:11px; margin-bottom:5px; text-shadow:0 0 20px #ffaa00;">⚡ SECURITY CHECK</div>' +
+          '<div class="glass-box">' +
+          '<div class="data-row"><span class="label">MIN DEPOSIT</span><span class="value">₹500+</span></div>' +
+          '<div class="data-row"><span class="label">BALANCE</span><span class="value">₹' + balance + '</span></div>' +
+          '</div>' +
+          '<button class="btn" onclick="TeamBridge.loadUrl(\'https://www.jalwagame8.com/#/wallet/Recharge\')">ACTIVATE NOW</button>';
+      } 
+      else if (state === 'wingo') {
+        cont.innerHTML = '<div class="vip-badge">👑 BOSS MODE</div>' +
+          '<div class="glass-box">' +
+          '<div style="display:flex; align-items:center; justify-content:center; gap:5px; margin-bottom:5px;">' +
+          '<span class="status-dot"></span>' +
+          '<b style="color:#00ffff; font-size:11px;">SYSTEM READY</b>' +
+          '</div>' +
+          '<div class="data-row"><span class="label">BALANCE</span><span class="value">₹' + balance + '</span></div>' +
+          '</div>' +
+          '<button class="btn" onclick="start()">⚡ INJECT NOW ⚡</button>';
+      } 
+      else if (state === 'scanning') {
+        cont.innerHTML = '<div class="vip-badge">🌀 SYNCING</div>' +
+          '<div class="reactor-container">' +
+          '<div class="ring-outer"></div>' +
+          '<div class="ring-inner"></div>' +
+          '<div class="core"></div>' +
+          '</div>' +
+          '<div class="glass-box"><p style="color:#ffaa00;">ANALYZING...</p></div>' +
+          '<button class="btn" style="opacity:0.8;">SCANNING</button>';
+      } 
+      else if (state === 'result') {
+        var cur = getP();
+        if (results[cur]) {
+          var d = results[cur];
+          cont.innerHTML = '<div class="vip-badge">🎯 TARGET LOCKED</div>' +
+            '<div class="glass-box">' +
+            '<h1 class="res-text">' + d.sz + '</h1>' +
+            '<h1 class="res-text" style="font-size:32px;">' + d.n + '</h1>' +
+            '<div class="data-row"><span class="label">PERIOD</span><span class="value">' + cur.slice(-4) + '</span></div>' +
+            '<div class="data-row"><span class="label">POWER</span><span class="value">⚡MAX</span></div>' +
+            '</div>' +
+            '<button class="btn" onclick="start()">🔄 NEXT TARGET</button>';
+        } else {
+          state = 'wingo';
+          render();
+        }
+      }
+    }
+
+    // ---------- start injection ----------
+    function start() {
+      var cp = getP();
+      if (results[cp]) {
+        showRes(cp);
+        return;
+      }
+
+      state = 'scanning';
+      render();
+
+      setTimeout(function() {
+        var n = Math.floor(Math.random() * 10);
+        var sz = (n <= 4) ? 'SMALL' : 'BIG';
+        results[cp] = { n: n, sz: sz };
+        showRes(cp);
+      }, 3500);
+    }
+
+    // ---------- show result ----------
+    function showRes(p) {
+      state = 'result';
+      var d = results[p];
+      var cont = document.getElementById('content');
+      if (!cont) return;
+
+      cont.innerHTML = '<div class="vip-badge">🎯 TARGET LOCKED</div>' +
+        '<div class="glass-box">' +
+        '<h1 class="res-text">' + d.sz + '</h1>' +
+        '<h1 class="res-text" style="font-size:32px;">' + d.n + '</h1>' +
+        '<div class="data-row"><span class="label">PERIOD</span><span class="value">' + p.slice(-4) + '</span></div>' +
+        '<div class="data-row"><span class="label">POWER</span><span class="value">⚡MAX</span></div>' +
+        '</div>' +
+        '<button class="btn" onclick="start()">🔄 NEXT TARGET</button>';
+
+      TeamBridge.speak(d.sz + ' ' + d.n);
+    }
+
+    // ---------- initialize everything ----------
+    window.addEventListener('load', function() {
+      console.log('Page loaded, initializing...');
+      
+      var mini = document.getElementById('mini');
+      var main = document.getElementById('main');
+      var closeBtn = document.getElementById('closeBtn');
+      
+      // Make mini draggable
+      makeDraggable(mini);
+      
+      // Make main panel draggable bhi!
+      makeDraggable(main);
+      
+      // Add click handler to close button
+      closeBtn.addEventListener('click', function(e) {
+        console.log('Close button clicked');
+        e.stopPropagation();
+        closeM();
+      });
+      
+      // Direct click handler to mini
+      mini.addEventListener('click', function(e) {
+        console.log('Mini clicked');
+        e.stopPropagation();
+        openM();
+      });
+      
+      console.log('BOSS FAIZAN - Premium UI Ready with YOUR CROPPED image!');
+    });
+
+    // expose functions globally
+    window.openM = openM;
+    window.closeM = closeM;
+    window.route = route;
+    window.start = start;
+    window.showRes = showRes;
+    window.getP = getP;
+  </script>
+</body>
+</html>
